@@ -12,5 +12,6 @@ Nucleus evolution in 2D vs. 3D:
 ![nucleusOP_evol_2D_vs_3D](https://user-images.githubusercontent.com/25884461/197356558-1805626d-f4dd-4777-a7e0-48bba4a202b9.png)
 <img width="287" alt="radius_evol_2D_vs_3D" src="https://user-images.githubusercontent.com/25884461/197356632-25bf4706-d3c4-473f-a7e3-8a8958290f54.png">
 
+Critical radius: $r^* = (n-1) \gamma/{\Delta f} $
 
 
