@@ -14,4 +14,10 @@ Nucleus evolution in 2D vs. 3D:
 
 Critical radius: $r^* = (n-1) \gamma/{\Delta f} $
 
+$r^* = 5$ units in 2D, $r^* = 10$ units in 3D. 
+
+Evolution of nucleus in 2D for different initial radius:
+
+![solid_fraction_2D](https://user-images.githubusercontent.com/25884461/197358048-a25bea09-37e6-48c7-a18f-3881e61b4552.png)
+
 
