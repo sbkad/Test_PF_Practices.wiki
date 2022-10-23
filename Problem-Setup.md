@@ -1,4 +1,4 @@
-## Spatial Dimensions
+## Spatial Dimension
 
 Check dimensionality of the problem as the physics may depend on it!
 Understand the role that dimensionality plays in the physics you are modeling.
@@ -30,6 +30,7 @@ $r^* = 5$ units in 2D, $r^* = 10$ units in 3D.
 
 Evolution of nucleus in 2D for different initial radius:
 
-<img width="433" alt="radius_2D" src="https://user-images.githubusercontent.com/25884461/197374710-c4eb4a55-cf78-451c-ad5c-be6d1d9b817f.png">
-<img width="433" alt="radius_3D" src="https://user-images.githubusercontent.com/25884461/197374718-817b383e-7428-4e00-9cf3-1903659f54ba.png">
+<img width="433" alt="radius_2D" src="https://user-images.githubusercontent.com/25884461/197375095-ecc6ac10-b11e-4eb3-a389-c6a28fa5df47.png">
+<img width="433" alt="radius_3D" src="https://user-images.githubusercontent.com/25884461/197375102-7b506ee6-1626-44ee-bb98-da5765bd8cb0.png">
+
 
