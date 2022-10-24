@@ -25,21 +25,19 @@ We consider a seed nucleus of $7.5$ unit radius in 2D and 3D. The 2D simulation 
 
 The time evolution of the order parameter, given by the Allen-Cahn equation, was solved using the MOOSE framework. Details of the numerical method can be found in [Wu et al. (2021)](https://www.sciencedirect.com/science/article/abs/pii/S0927025621000963?via%3Dihub).
 
-The simulations results of nucleus evolution are shown in the figures below: (left) order parameter profile measured radially from the center of domain at different evolution times; (right) radius as a function of evolution time. We see that the seed of same starting radius of $7.5$ unit evolves starkly differently in 2D and 3D. While the nucleus grows in 2D, it shrinks and dissolves in 3D.
+The simulations results of nucleus evolution are shown in the figures below: (left) order parameter profile measured radially from the center of domain at different evolution times; (right) radius as a function of evolution time. We see that the seed of same starting radius $r_\circ = 7.5$ units evolves starkly differently in 2D and 3D. While the nucleus grows in 2D, it shrinks and dissolves in 3D.
 
 <img width="430.5" alt="nucleusOP_evol_2D_vs_3D" src="https://user-images.githubusercontent.com/25884461/197358726-06315509-226b-4468-bd86-2f136e20b425.png">
 <img width="430.5" alt="radius_evol_2D_vs_3D" src="https://user-images.githubusercontent.com/25884461/197358886-d16a1d8d-cf02-4e12-8ab2-cc58dbe09a5e.png">
+<br/><br/>
 
+The role of dimensionality in homogeneous nucleation can be understood from the classical nucleation theory where the solid-liquid interface is modeled as a mathematically sharp interface. The interface is a 1D line in a 2D system and a 2D plane in a 3D system. 
 
-We consider the example where the ratio of total interfacial energy to volume free energy of the bulk phase nucleus.
+The free energy of the nucleus particle $\Delta G(r)$ is a balance between the energy cost in forming the interface, and the energy released due to the driving force in forming the bulk particle. For a 2D system, $\Delta G(r) = 2\pi r\gamma - \pi r^2 \Delta f$. For a 3D system, $\Delta G(r) = 4 \pi r^2 \gamma - (4 \pi /3) r^3 \Delta f$.  When the rate of change of free energy with respect to particle size is negative, the particle is favored to grow; otherwise it will shrink and dissolve. By setting $d \Delta G / d r = 0$, we obtain the critical radius as $r\* = \gamma / \Delta f $ in 2D and $r\* = 2\gamma / \Delta f $ in 3D.
 
-The critical radius $r^*$ and nucleation barrier for homogeneous nucleation from the classical nucleation theory under the sharp-interface limit.
-The free energy of the nucleus particle is a balance between the energy cost in forming the interface, and the free energy from the driving force which is released when the particle forms. When the rate of change of free energy with respect to particle size is negative, the particle grows, otherwise it shrinks and dissolves. 
+We can now apply the above sharp-interface analysis to our diffuse interface approximation in the phase-field model. For the given model parameters, we obtain $r\* = 5$ units in 2D and $r\* = 10$ units in 3D. In our simulation setup of $r_\circ = 7.5$ units above, we see $r_\circ > r\*$ in 2D, whereas $r_\circ < r\*$ in 3D. Therefore, the nucleus is expected to grow in 2D but shrink in 3D as was indeed observed in the simulations.
 
-This corresponds to a critical radius $r^* = 5$ units in 2D and $r^* = 10$ units in 3D. We place a seed nucleus at the center of the domain: circular in 2D and spherical in 3D. When the seed is at the critical radius, it is close to (an unstable) equilibrium. 
-Critical radius: $r^* = (n-1) \gamma/{\Delta f} $
-
-$r^* = 5$ units in 2D, $r^* = 10$ units in 3D. 
+When the seed is at the critical radius, it is close to (an unstable) equilibrium. 
 
 Evolution of nucleus in 2D for different initial radius:
 
