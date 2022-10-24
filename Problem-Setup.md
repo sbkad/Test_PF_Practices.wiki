@@ -1,7 +1,4 @@
-## Spatial Dimension
-
-* Check domain size and dimension issues
-> * Don’t assume 1D, 2D, and 3D results will be the same
+# Spatial Dimension
 
 In setting up a phase-field simulation, it is important to understand the role of spatial dimensions in the physics governing the problem, and how it might impact the simulation results and its interpretation. This is particularly important if simulations are being performed in reduced dimensions compared to the actual dimension of the problem, which is a common practice employed to reduce the computational costs.
 
@@ -9,7 +6,6 @@ It is likely that the physical behavior of a certain phenomenon might scale diff
 For instance, the amount of interfacial region relative to the bulk phase region differs in 1D, 2D and 3D, and also governs many physical aspects of material behavior. 
 
 Therefore, it is important to determine how reduced dimensionality affects comparison of simulation results with reality. In certain situations, on the other hand, it might be appropriate to setup the problem in reduced dimensions of 1D or 2D due to the inherent symmetry or directionality in the problem. Under simple microstructural geometries, as will be used in the example below, it might be possible to setup the model in cylindrical or spherical coordinates, which allow the simplicity of 1D computations while also capturing 2D and 3D behavior of the model accurately.
-
 
 ### Example
 
