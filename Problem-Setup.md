@@ -3,39 +3,40 @@
 * Check domain size and dimension issues
 > * Don’t assume 1D, 2D, and 3D results will be the same
 
-In setting up a problem to perform numerical simulation, it is important for to understand the role of spatial dimensions in the underlying physics and its impact on the simulation results. Phase-field models describe microstructures in either 1D, 2D or 3D domains. Fraction of interface region relative to bulk phase region governs physical properties. 
-In classical sharp-interface description, interfaces have one dimension lower than the dimension of the system.
+In setting up a phase-field simulation, it is important to understand the role of spatial dimensions in the physics of the problem, and how it might impact the simulation results and its interpretation. This is particularly important if simulations are being performed in reduced dimensions compared to the actual dimension of the problem--a common practice employed to reduce the computational costs.
 
-In many cases, simulations are performed in reduced dimensions to reduce computational costs. Important in comparing or predicting simulation results with reality or experimentation. Do the reduced dimension simulations capture reality? How can results of reduced dimension simulation be extrapolated to 3D?
-In other situations, it might be appropriate to model the problem in 1D or 2D. (due to symmetry)
+It is likely that the physical behavior of a certain phenomenon might scale differently in 1D, 2D and 3D. This could be related to the physical processes in the bulk regions of the system or at the interfacial regions or both. 
+For instance, the amount of interfacial region relative to the bulk phase region differs in 1D, 2D and 3D, and also governs many physical aspects of material behavior. Therefore, it is important to consider how the reduced dimensionality affects the predictions or comparison of the simulation results with reality. In certain situations, it might be appropriate to setup the simulations in 1D or 2D due to the inherent symmetry or directionality in the problem.
 
-For example, the force due to interfacial tension, nucleation barrier due to energy required to create the interface
-Difference in driving force, force balance, critical size, evolution (growth or coarsening) kinetics
-Morphologies in 2D vs. 3D
+Under simple microstructural geometries, as used in the example below, it might be feasible to setup the model in cylindrical or spherical coordinates, which afford the simplicity of 1D computations while being representative of 2D and 3D situations, respectively.
 
-Do not assume that 1D, 2D and 3D simulations will be identical. 
 
 ### Example
-[Nucleation benchmark](https://www.sciencedirect.com/science/article/abs/pii/S0927025621000963?via%3Dihub)
 
-We consider the example where the ratio of total interfacial energy to volume free energy of the bulk phase nucleus.
+To demonstrate a case where simulation outcomes can significantly differ in different dimensions, we consider the [single seed case](https://pages.nist.gov/pfhub/benchmarks/benchmark8.ipynb/#Part-%28a%29) of the [homogeneous nucleation](https://www.sciencedirect.com/science/article/abs/pii/S0927025621000963?via%3Dihub) benchmark problem.
 
-To demonstrate an example, let's consider a 
-simple possible phase field model with a single non-conserved order parameter, which describes an isothermal pure substance with one liquid phase (order parameter = 0) and one solid (order parameter = 1) phase. 
-$\Delta f$ is the nucleation driving force for the solid phase. $\gamma$ is the free energy of the interface.
-The radius and nucleation barrier can be determined from the classical nucleation theory under the sharp-interface limit.
-The free energy of the nucleus particle is a balance between the energy cost in forming the interface, and the free energy from the driving force which is released when the particle forms. When the rate of change of free energy with respect to particle size is negative, the particle grows, otherwise it shrinks and dissolves. 
+A simple phase-field model with a single non-conserved order parameter describes an isothermal pure substance with one liquid phase (order parameter = $0$) and one solid phase (order parameter = $1$). The nucleation driving force for the solid phase is $\Delta f=\sqrt2/30$. The free energy of the diffuse interface is $\gamma = 1/3\sqrt2$.
+
+We consider a seed nucleus of $7.5$ unit radius in 2D and 3D. The 2D simulation domain is of size $100\times100$, and the 3D simulation domain is of size $40 \times 40 \times 40$. The nucleus is centered at $x=y=z=0$. Uniform mesh of element size $\Delta x = 0.09765$ is used. Neumann boundary conditions, given by the zero normal-derivative of the order parameter, are applied on all domain boundaries. Figure below shown the starting geometry of the nucleus in 2D (left) and 3D (right). 
 
 <img width="285" alt="2D_7-5radius" src="https://user-images.githubusercontent.com/25884461/197355829-2e295a88-b92b-4f22-b9bc-3722c2795dfb.png">
 
 <img width="288.5" alt="3D_7-5radius" src="https://user-images.githubusercontent.com/25884461/197356194-7a3eb2f6-3c33-476c-a69f-03bf5c8eaec1.png">
 
-Nucleus evolution in 2D vs. 3D: 
+The time evolution of the order parameter, given by the Allen-Cahn equation, was solved using the MOOSE framework. Details of the numerical method can be found in [Wu et al. (2021)](https://www.sciencedirect.com/science/article/abs/pii/S0927025621000963?via%3Dihub).
+
+The simulations results of nucleus evolution are shown in the figures below: (left) order parameter profile measured radially from the center of domain at different evolution times; (right) radius as a function of evolution time. We see that the seed of same starting radius of $7.5$ unit evolves starkly differently in 2D and 3D. While the nucleus grows in 2D, it shrinks and dissolves in 3D.
 
 <img width="430.5" alt="nucleusOP_evol_2D_vs_3D" src="https://user-images.githubusercontent.com/25884461/197358726-06315509-226b-4468-bd86-2f136e20b425.png">
 <img width="430.5" alt="radius_evol_2D_vs_3D" src="https://user-images.githubusercontent.com/25884461/197358886-d16a1d8d-cf02-4e12-8ab2-cc58dbe09a5e.png">
 
-We consider a 2D simulation domain of size 100$\times$100 units centered at x=y=0; 3D simulation domain of size 40$\times$40\times\40 units centered at x=y=0. Neumann boundary conditions. The driving force for nucleation is set to $\Delta f = sqrt(2)/30$. This corresponds to a critical radius $r^* = 5$ units in 2D and $r^* = 10$ units in 3D. We place a seed nucleus at the center of the domain: circular in 2D and spherical in 3D. When the seed is at the critical radius, it is close to (an unstable) equilibrium. 
+
+We consider the example where the ratio of total interfacial energy to volume free energy of the bulk phase nucleus.
+
+The critical radius $r^*$ and nucleation barrier for homogeneous nucleation from the classical nucleation theory under the sharp-interface limit.
+The free energy of the nucleus particle is a balance between the energy cost in forming the interface, and the free energy from the driving force which is released when the particle forms. When the rate of change of free energy with respect to particle size is negative, the particle grows, otherwise it shrinks and dissolves. 
+
+This corresponds to a critical radius $r^* = 5$ units in 2D and $r^* = 10$ units in 3D. We place a seed nucleus at the center of the domain: circular in 2D and spherical in 3D. When the seed is at the critical radius, it is close to (an unstable) equilibrium. 
 Critical radius: $r^* = (n-1) \gamma/{\Delta f} $
 
 $r^* = 5$ units in 2D, $r^* = 10$ units in 3D. 
